@@ -162,12 +162,21 @@ final class StrictTests {
         ByteArrayOutputStream b = new ByteArrayOutputStream();
         check(Main.run(new String[]{"supported", "--tool-dir", root.resolve("tool").toString()}, new PrintStream(b, true, StandardCharsets.UTF_8)) == 0, "supported");
         check(b.toString(StandardCharsets.UTF_8).matches("(?s).*Checked Mod\\s+any version\\s+checked, needs no change.*"), "supported says any version: " + b);
+        // a mod earlier versions of the tool changed, which balances for Survival Mode itself from 8.0
+        Files.writeString(root.resolve("tool/manifest.json"), "{\"game_version\": \"0.98.5a-RC7\", \"checked_mods\": [\"checked_mod\"],"
+                + " \"supported\": [{\"id\": \"checked_mod\", \"name\": \"Checked Mod\", \"any_version\": true, \"changes\": 0, \"balances_itself_from\": \"8.0\"}]}");
+        c = modOf(json(root), "checked_mod");
+        check("checked".equals(c.get("state")) && "8.0".equals(c.get("balances_itself_from")), "still checked, with the version: " + c);
+        check("This mod balances for Survival Mode itself from version 8.0, and the tool no longer changes it.".equals(c.get("state_text")), "its text says what is true at 7.7: " + c);
+        b = new ByteArrayOutputStream();
+        check(Main.run(new String[]{"supported", "--tool-dir", root.resolve("tool").toString()}, new PrintStream(b, true, StandardCharsets.UTF_8)) == 0, "supported");
+        check(b.toString(StandardCharsets.UTF_8).matches("(?s).*Checked Mod\\s+8\\.0 or later\\s+balances for Survival Mode itself.*"), "supported says from which version: " + b);
     }
 
     static void manifestChecked() throws Exception {
         Path root = game("1.0");
         Path checked = root.resolve("checked.json"), changes = root.resolve("changes.json"), out = root.resolve("manifest.json");
-        Files.writeString(checked, "{\"mods\": [{\"id\": \"own_mod\", \"name\": \"Own Mod\"}, {\"id\": \"lib_mod\", \"name\": \"Lib Mod\"}]}");
+        Files.writeString(checked, "{\"mods\": [{\"id\": \"own_mod\", \"name\": \"Own Mod\"}, {\"id\": \"lib_mod\", \"name\": \"Lib Mod\", \"balances_itself_from\": \"3.1\"}]}");
         Files.writeString(changes, "{\"mods\": [{\"mod_id\": \"lib_mod\", \"mod_name\": \"Lib Mod\", \"version\": \"3\", \"changes\": []},"
                 + " {\"mod_id\": \"fx_mod\", \"mod_name\": \"Fx Mod\", \"version\": \"1.0\", \"changes\": [1]}]}");
         ByteArrayOutputStream b = new ByteArrayOutputStream();
@@ -177,6 +186,7 @@ final class StrictTests {
         String m = read(out);
         check(m.contains("\"checked_mods\": [\"lib_mod\", \"own_mod\"]") || m.matches("(?s).*\"checked_mods\": \\[\\s*\"lib_mod\",\\s*\"own_mod\"\\s*\\].*"), "checked list: " + m);
         check(m.matches("(?s).*\"id\": \"own_mod\",\\s*\"name\": \"Own Mod\",\\s*\"any_version\": true,\\s*\"changes\": 0.*"), "a checked mod carries no version: " + m);
+        check(m.matches("(?s).*\"id\": \"lib_mod\",\\s*\"name\": \"Lib Mod\",\\s*\"any_version\": true,\\s*\"changes\": 0,\\s*\"balances_itself_from\": \"3.1\".*") && m.split("balances_itself_from", -1).length == 2, "the version a mod balances itself from is carried on: " + m);
         check(m.matches("(?s).*\"id\": \"fx_mod\",\\s*\"name\": \"Fx Mod\",\\s*\"tested_versions\": \\[\\s*\"1.0\"\\s*\\].*"), "a patched mod keeps its tested version: " + m);
         Files.writeString(checked, "{\"mods\": [{\"id\": \"own_mod\", \"name\": \"Own Mod\"}]}");
         try {

@@ -13,7 +13,9 @@ import java.util.Map;
 /**
  * Saved LunaLib settings in saves/common. A saved value shadows the mod's default, so a luna op
  * changes it too. The original value is kept in saves/common/survival_rebalance.json.data,
- * because the mod folder (and its state) may be replaced while the saved setting stays. The same
+ * because the mod folder (and its state) may be replaced while the saved setting stays. That is
+ * also how the saved settings of a mod with no patch any more go back when its folder was replaced:
+ * apply and undo read them from this record (Engine.restoreSaved). The same
  * record lists the mods the tool patched, so a folder replaced by an update can be told apart
  * from one that was never patched.
  */
@@ -98,6 +100,26 @@ final class Saves {
             Object v = patched(loadRecord(saves)).get(modId);
             return v == null ? null : String.valueOf(v);
         } catch (Failure f) { return null; }
+    }
+
+    /** The mods the record names: those with saved settings the tool changed, and those it patched. Never fails. */
+    static java.util.Set<String> recorded(Path saves) {
+        java.util.Set<String> ids = new java.util.LinkedHashSet<>();
+        if (saves == null || !Files.isRegularFile(saves.resolve(RECORD))) return ids;
+        try {
+            Map<String, Object> rec = loadRecord(saves);
+            ids.addAll(settings(rec).keySet());
+            ids.addAll(patched(rec).keySet());
+        } catch (Failure | ClassCastException f) {
+            // a damaged record is reported by apply and undo
+        }
+        return ids;
+    }
+
+    /** True when the record holds saved settings the tool changed for this mod. Never fails. */
+    static boolean hasSettings(Path saves, String modId) {
+        if (saves == null || !Files.isRegularFile(saves.resolve(RECORD))) return false;
+        try { return settings(loadRecord(saves)).containsKey(modId); } catch (Failure | ClassCastException f) { return false; }
     }
 
     /** Saved settings the tool set for this mod that now hold another value: key -> {now, written}. */

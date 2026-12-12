@@ -39,6 +39,8 @@ final class Checks {
         int changes;
         /** A mod that needs no change: supported at any version, so it carries no tested version. */
         boolean anyVersion;
+        /** The mod's first version that balances for Survival Mode itself, for a mod earlier versions of the tool changed; else null. */
+        String selfFrom;
     }
 
     @SuppressWarnings("unchecked")
@@ -77,6 +79,7 @@ final class Checks {
                 if (e.get("tested_versions") instanceof List) for (Object v : (List<Object>) e.get("tested_versions")) u.tested.add(String.valueOf(v));
                 try { u.changes = Integer.parseInt(String.valueOf(e.get("changes"))); } catch (NumberFormatException ex) { u.changes = 0; }
                 u.anyVersion = Boolean.TRUE.equals(e.get("any_version")) || (u.changes == 0 && m.checked.contains(u.id));
+                if (e.get("balances_itself_from") != null) u.selfFrom = String.valueOf(e.get("balances_itself_from"));
                 m.supported.add(u);
             }
         } catch (Json.ParseException e) {

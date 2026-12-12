@@ -584,14 +584,41 @@ final class Engine {
             if (l.patch == null) return; // an unreadable patch file may be the one for this mod
             ids.add(l.patch.modId);
         }
+        Set<String> inFolder = new LinkedHashSet<>();
         for (ModInfo m : all) {
-            if (ids.contains(m.id) || !selected(m.id) || m.id.equals(Checks.MONITOR_ID)) continue;
             if (!Files.isRegularFile(stateDir(m.dir).resolve(SENTINEL))) continue;
+            inFolder.add(m.id);
+            if (ids.contains(m.id) || !selected(m.id) || m.id.equals(Checks.MONITOR_ID)) continue;
             out.println();
             out.println("== " + m.name + " " + m.version + "  (" + m.dir.getFileName() + ")");
             out.println("  Rebalanced by " + byVersion(m.dir) + ", and this version has no changes for this mod. Putting its original files back.");
             undoOne(m, m.name, true, false);
         }
+        // the same mods in a folder without the tool's record (replaced by the mod's new release, or
+        // deleted): their saved settings go back from the record in saves\common
+        for (String id : Saves.recorded(saves)) if (!ids.contains(id) && !inFolder.contains(id) && selected(id)) restoreSaved(id, all);
+    }
+
+    /**
+     * The saved settings of a mod this version has no patch for and whose folder holds no record:
+     * put back from the record in saves\common, which then forgets the mod. A value the player
+     * changed since is left as it is, as everywhere.
+     */
+    void restoreSaved(String id, List<ModInfo> all) throws Failure {
+        Saves.Plan sp = Saves.planUndo(saves, id);
+        if (sp.lines.isEmpty()) {
+            if (sp.recordChanged && !dryRun) Saves.commit(saves, sp); // only the note that it was patched: forget it
+            return;
+        }
+        List<ModInfo> found = ModInfo.byId(all, id);
+        String name = found.isEmpty() ? StatusJson.supportedName(manifest, id) : found.get(0).name;
+        out.println();
+        out.println("== " + name + (found.isEmpty() ? " (not installed)" : " " + found.get(0).version + "  (" + found.get(0).dir.getFileName() + ")"));
+        out.println("  Another version of the tool changed this mod's saved settings, and this version has no changes for this mod. Putting them back.");
+        if (!dryRun) Saves.commit(saves, sp);
+        Saves.print(sp, out);
+        for (String l : sp.lines) if (l.contains("left as is")) warn.note(name + ":" + l.trim().substring("Saved setting".length()) + ".");
+        add("Restored", name + " (saved settings)");
     }
 
     void applyOne(Patch p, ModInfo m) throws Failure {
@@ -1126,6 +1153,8 @@ final class Engine {
             Saves.print(sp, out);
             add("Restored", names.get(id) + " (saved settings)");
         }
+        // and of mods this version has no patch for, whose folder holds no record
+        for (String id : Saves.recorded(saves)) if (!seen.contains(id) && !names.containsKey(id) && selected(id)) restoreSaved(id, all);
         writeMonitorIndex(true);
         removeMonitor(all, !(only.isEmpty() && skip.isEmpty()));
         return finish();
@@ -1314,7 +1343,17 @@ final class Engine {
         // mods another version rebalanced that this version does not change: apply puts them back
         Map<String, List<String>> dropped = new java.util.TreeMap<>();
         for (ModInfo m : all) {
-            if (withPatch.contains(m.id) || m.id.equals(Checks.MONITOR_ID) || !Files.isRegularFile(stateDir(m.dir).resolve(SENTINEL))) continue;
+            if (withPatch.contains(m.id) || m.id.equals(Checks.MONITOR_ID)) continue;
+            if (!Files.isRegularFile(stateDir(m.dir).resolve(SENTINEL))) {
+                // its folder holds no record (replaced by the mod's new release), but its saved settings still hold the tool's values
+                if (!Saves.hasSettings(saves, m.id)) continue;
+                out.println();
+                out.println("== " + m.name + " " + m.version + "  (" + m.dir.getFileName() + ")");
+                out.println("  Another version of the tool changed this mod's saved settings, and this version has no changes for this mod. Apply or undo puts them back.");
+                add("To put back", m.name);
+                warn.warn(m.name, "its saved settings still hold what another version of the tool wrote, and this version has no changes for it.", "Run apply; it puts them back.");
+                continue;
+            }
             out.println();
             out.println("== " + m.name + " " + m.version + "  (" + m.dir.getFileName() + ")");
             Map<String, Object> rec;

@@ -60,13 +60,13 @@ final class SupportedCmd {
         for (Checks.Supported s : l) {
             String name = s.name.length() > 40 ? s.name.substring(0, 39) + "." : s.name;
             b.append("   ").append(pad(name, w)).append("  ").append(pad(versions(s), vw)).append("  ")
-                    .append(s.changes == 0 ? "checked, needs no change" : s.changes + (s.changes == 1 ? " change" : " changes")).append('\n');
+                    .append(s.selfFrom != null ? "balances for Survival Mode itself" : s.changes == 0 ? "checked, needs no change" : s.changes + (s.changes == 1 ? " change" : " changes")).append('\n');
         }
         return b.toString();
     }
 
-    /** The tested versions, or "any version" for a mod that needs no change. */
-    static String versions(Checks.Supported s) { return s.anyVersion ? "any version" : String.join(", ", s.tested); }
+    /** The tested versions, "any version" for a mod that needs no change, or the versions of a mod that balances itself. */
+    static String versions(Checks.Supported s) { return s.selfFrom != null ? s.selfFrom + " or later" : s.anyVersion ? "any version" : String.join(", ", s.tested); }
 
     static String pad(String s, int w) {
         StringBuilder b = new StringBuilder(s);

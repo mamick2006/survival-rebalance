@@ -14,11 +14,11 @@ This tool gets much lighter testing than my own mods and is offered on a best-ef
 
 ## Covered mods
 
-The list below is written from the patch set when the repository is published. A mod that is not listed is not changed. A mod the tool changes is supported at each version in the table, and the tool skips any other version of it. A mod that needs no change is supported at any version.
+The list below is written from the patch set when the repository is published. A mod that is not listed is not changed. A mod the tool changes is supported at each version in the table, and the tool skips any other version of it. A mod that needs no change is supported at any version. A mod that balances for Survival Mode itself is listed from the version that does so, and the tool changes no version of it.
 
 <!-- mods:start -->
 
-28 mods with 130 changes, and 47 mods that need no change, at any version.
+28 mods with 130 changes, and 47 mods that need no change or balance for Survival Mode themselves.
 
 | Mod | Mod id | Tested on | Changes |
 |---|---|---|---|
@@ -46,7 +46,7 @@ The list below is written from the patch set when the repository is published. A
 | Gacha Hullmods | `gacha_hullmods` | any version | 0 |
 | Grand.Colonies | `GrandColonies` | any version | 0 |
 | Hullmods - Renewed | `hullmods_renewed` | any version | 0 |
-| Industrial.Evolution | `IndEvo` | any version | 0 |
+| Industrial.Evolution | `IndEvo` | 5.1.a or later (balances itself) | 0 |
 | JaydeePiracy | `jaydeepiracy` | 6.0.3, 6.1.0 | 4 |
 | JaydeeProficiencies | `JaydeeProficiencies` | any version | 0 |
 | Kadur Remnant | `kadur_remnant` | 3.2.4support3 | 1 |
@@ -60,7 +60,7 @@ The list below is written from the patch set when the repository is published. A
 | More Military Missions | `MoreMilitaryMissions` | 0.5.1 | 1 |
 | N84 Phase Pack | `N84_Phase_Pack` | 0.2.11 | 5 |
 | Navarchy of Tania | `navarchy_of_tania` | 1.4.0 | 11 |
-| Nexerelin | `nexerelin` | any version | 0 |
+| Nexerelin | `nexerelin` | 0.12.3 or later (balances itself) | 0 |
 | Nightcross Armory | `Nightcross` | 2.2.0, 2.2.2 | 8 |
 | Nomad Flotilla | `nomadic_fleet` | any version | 0 |
 | Orky Sector | `looted_sector` | 0.71c | 1 |
@@ -69,13 +69,13 @@ The list below is written from the patch set when the repository is published. A
 | Postmodern Carriers | `su_CarrierHullmod` | any version | 0 |
 | Privateering - Commission Overhaul | `privateering` | 1.0.4 | 7 |
 | Project Arondight | `arondight` | any version | 0 |
-| Random Assortment of Things | `assortment_of_things` | any version | 0 |
+| Random Assortment of Things | `assortment_of_things` | 3.5.0 or later (balances itself) | 0 |
 | Refit Filters | `refitfilters` | any version | 0 |
 | Salvage Magnet | `salvage_magnet` | 1.2.0 | 1 |
-| Second-in-Command | `second_in_command` | any version | 0 |
+| Second-in-Command | `second_in_command` | 2.2.0 or later (balances itself) | 0 |
 | Second-in-Command: Auxiliaries | `sic-auxiliaries` | 2.0.0 | 9 |
 | Second-in-Command: Dustkeeper | `sicdustkeeper` | any version | 0 |
-| Secrets of the Frontier | `secretsofthefrontier` | any version | 0 |
+| Secrets of the Frontier | `secretsofthefrontier` | 0.15.3 or later (balances itself) | 0 |
 | Ship/Weapon Pack | `swp` | any version | 0 |
 | Solsector | `Solsector` | any version | 0 |
 | Special Hullmod Upgrades | `mayu_specialupgrades` | 1.6a | 4 |
@@ -99,8 +99,6 @@ The list below is written from the patch set when the repository is published. A
 | zz GraphicsLib | `shaderLib` | any version | 0 |
 
 <!-- mods:end -->
-
-Some mods now balance for Survival Mode themselves, and the tool no longer changes them at any version: Nexerelin from 0.12.3, Second-in-Command from 2.2.0, Secrets of the Frontier from 0.15.3, Industrial.Evolution from 5.1.a and Random Assortment of Things from 3.5.0. If an earlier version of the tool rebalanced one of them, Apply puts its original files back.
 
 ## Install
 

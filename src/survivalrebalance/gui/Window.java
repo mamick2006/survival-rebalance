@@ -556,7 +556,8 @@ public final class Window {
             details.add(heading(s(m, "name")));
             boolean any = Boolean.TRUE.equals(m.get("any_version"));
             String tested = any ? "any version" : String.join(" or ", strings(m, "tested_versions"));
-            boolean droppedKind = "dropped".equals(s(m, "kind"));
+            // a dropped mod, or one that balances itself from some version: no "supported at any version" beside its version
+            boolean droppedKind = "dropped".equals(s(m, "kind")) || (s(m, "balances_itself_from") != null && Boolean.TRUE.equals(m.get("installed")));
             boolean other = !any && !droppedKind && Boolean.TRUE.equals(m.get("installed")) && !strings(m, "tested_versions").contains(s(m, "installed_version"));
             String inst = droppedKind ? "Installed " + s(m, "installed_version") + (Boolean.FALSE.equals(m.get("enabled")) ? ". Not enabled in the game's mod list." : "")
                     : Boolean.TRUE.equals(m.get("installed")) ? "Installed " + s(m, "installed_version") + (any ? ", supported at any version" : ", tested with " + tested)
@@ -997,9 +998,10 @@ public final class Window {
                 r.name = s(m, "name");
                 r.installed = s(m, "installed_version");
                 boolean any = Boolean.TRUE.equals(m.get("any_version"));
-                r.tested = any ? "any version" : String.join(", ", strings(m, "tested_versions"));
+                String from = s(m, "balances_itself_from");
+                r.tested = from != null ? from + " or later" : any ? "any version" : String.join(", ", strings(m, "tested_versions"));
                 r.state = s(m, "state");
-                r.label = STATE.getOrDefault(r.state, r.state) + (Boolean.FALSE.equals(m.get("enabled")) && Boolean.TRUE.equals(m.get("installed")) ? " (not enabled)" : "");
+                r.label = ("checked".equals(r.state) && from != null ? "Balances itself" : STATE.getOrDefault(r.state, r.state)) + (Boolean.FALSE.equals(m.get("enabled")) && Boolean.TRUE.equals(m.get("installed")) ? " (not enabled)" : "");
                 r.otherVersion = !any && !"dropped".equals(s(m, "kind")) && Boolean.TRUE.equals(m.get("installed")) && !strings(m, "tested_versions").contains(r.installed);
                 if (Boolean.TRUE.equals(m.get("installed"))) { r.group = Group.HAVE; have.add(r); }
                 else { r.group = Group.MISSING; not.add(r); }

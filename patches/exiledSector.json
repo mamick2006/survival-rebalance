@@ -5257,10 +5257,10 @@
     },
     {
       "id": "market-node-blueprint-price",
-      "title": "Node blueprints cost seven times as much",
-      "why": "A node blueprint opens a notable for every ship, as a modspec opens a hullmod. This matches Survival's 7x hullmod price.",
-      "before": "20,000 credits",
-      "after": "140,000 credits",
+      "title": "Node blueprints cost seven times as much and are found a quarter as often",
+      "why": "A node blueprint unlocks a notable for every ship, as a hullmod spec unlocks a hullmod, so it takes Survival's 7x hullmod price. Survival also sells a found hullmod spec at 0.25. This item has one price for buying and selling, so the 0.25 goes on how often it is found.",
+      "before": "20,000 credits; salvage weights 2, 15 and 45, and 2 at a first tech-mining find",
+      "after": "140,000 credits; weights 0.5, 3.75 and 11.25, and 0.5",
       "ops": [
         {
           "op": "csv_cell",
@@ -5271,6 +5271,66 @@
           "column": "base price",
           "expect": "20000",
           "set": "140000",
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/campaign/procgen/drop_groups.csv",
+          "key": {
+            "commodity": "item_exiledSector_node_blueprint:{}",
+            "group": "any_hullmod_low"
+          },
+          "column": "freq",
+          "expect": "2",
+          "set": "0.5",
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/campaign/procgen/drop_groups.csv",
+          "key": {
+            "commodity": "item_exiledSector_node_blueprint:{}",
+            "group": "any_hullmod_medium"
+          },
+          "column": "freq",
+          "expect": "15",
+          "set": "3.75",
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/campaign/procgen/drop_groups.csv",
+          "key": {
+            "commodity": "item_exiledSector_node_blueprint:{}",
+            "group": "any_hullmod_high"
+          },
+          "column": "freq",
+          "expect": "45",
+          "set": "11.25",
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/campaign/procgen/drop_groups.csv",
+          "key": {
+            "commodity": "item_exiledSector_node_blueprint:{}",
+            "group": "techmining_first_find"
+          },
+          "column": "freq",
+          "expect": "2",
+          "set": "0.5",
           "at": {
             "0.12.7": null,
             "0.13.0": null

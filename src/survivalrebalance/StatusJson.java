@@ -21,11 +21,13 @@ import java.util.Set;
  *   customize.txt holds now), replaced (an update put in a new folder), modified (an update
  *   wrote over the patched files), interrupted, fails (apply would fail; see "reason"),
  *   off (switched off in customize.txt), off_but_patched, damaged (the tool's record cannot be
- *   read), not_installed, checked (the mod needs no change, at any version), other_version
+ *   read), not_installed, checked (the mod needs no change, at any version; with
+ *   balances_itself_from, the mod balances for Survival Mode itself from that version), other_version
  *   (another version than the tested one, so apply skips it), or other_version_patched (another
  *   version, in a folder an earlier apply patched: apply puts its original files back), or dropped
  *   (another version of the tool rebalanced it, and this version has no changes for it: apply puts
- *   its original files back). A dropped mod that is not on the checked list has the kind "dropped".
+ *   its original files back; when the mod's folder was replaced since, what is left to put back
+ *   is its saved settings). A dropped mod that is not on the checked list has the kind "dropped".
  * apply_todo and undo_todo name the mods each button changes; apply_has_work also counts a
  * Monitor to replace, a Monitor missing while a mod is rebalanced (monitor_missing), and the
  * tool folder to put right (folder_todo: the words after "Apply will", or null).
@@ -89,14 +91,19 @@ final class StatusJson {
             m.put("tested_versions", List.of());
             m.put("any_version", true);
             m.put("state", found.isEmpty() ? "not_installed" : "checked");
-            m.put("state_text", found.isEmpty() ? "Not installed." : "Checked for Survival Mode. It needs no change at any version.");
+            // a mod earlier versions of the tool changed: "needs no change at any version" is false for its older versions
+            String from = selfFrom(e.manifest, id);
+            m.put("balances_itself_from", from);
+            m.put("state_text", found.isEmpty() ? "Not installed." : from != null ? "This mod balances for Survival Mode itself from version " + from + ", and the tool no longer changes it."
+                    : "Checked for Survival Mode. It needs no change at any version.");
             m.put("changes", List.of());
-            if (!found.isEmpty()) dropped(m, found.get(0));
+            if (!found.isEmpty()) dropped(m, found.get(0), e.saves);
             mods.add(m);
         }
         // a mod another version rebalanced that this version does not change at all: apply puts it back
         for (ModInfo mi : all) {
-            if (known.contains(mi.id) || mi.id.equals(Checks.MONITOR_ID) || !Files.isRegularFile(Engine.stateDir(mi.dir).resolve(Engine.SENTINEL))) continue;
+            if (known.contains(mi.id) || mi.id.equals(Checks.MONITOR_ID)) continue;
+            if (!Files.isRegularFile(Engine.stateDir(mi.dir).resolve(Engine.SENTINEL)) && !Saves.hasSettings(e.saves, mi.id)) continue;
             known.add(mi.id);
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("id", mi.id);
@@ -106,7 +113,7 @@ final class StatusJson {
             m.put("tested_versions", List.of());
             m.put("any_version", false);
             m.put("changes", List.of());
-            dropped(m, mi);
+            dropped(m, mi, e.saves);
             mods.add(m);
         }
         doc.put("mods", mods);
@@ -163,9 +170,18 @@ final class StatusJson {
     static final List<String> TO_APPLY = List.of("not_patched", "outdated", "customized", "replaced", "interrupted", "off_but_patched", "other_version_patched", "dropped");
     static final List<String> TO_UNDO = List.of("patched", "outdated", "customized", "interrupted", "off_but_patched", "modified", "other_version_patched", "dropped");
 
-    /** A mod with a record but no patch in this version: its state says that apply puts it back. */
-    static void dropped(Map<String, Object> m, ModInfo mi) {
-        if (!Files.isRegularFile(Engine.stateDir(mi.dir).resolve(Engine.SENTINEL))) return;
+    /**
+     * A mod with a record but no patch in this version: its state says that apply puts it back.
+     * The record is the one in its folder, or, when the folder was replaced, the saved settings
+     * the tool still has on record in saves\common.
+     */
+    static void dropped(Map<String, Object> m, ModInfo mi, java.nio.file.Path saves) {
+        if (!Files.isRegularFile(Engine.stateDir(mi.dir).resolve(Engine.SENTINEL))) {
+            if (!Saves.hasSettings(saves, mi.id)) return;
+            m.put("state", "dropped");
+            m.put("state_text", "Another version of the tool changed this mod's saved settings. This version has no changes for this mod. Click Apply to put its saved settings back.");
+            return;
+        }
         Map<String, Object> s;
         try { s = Engine.readSentinel(mi.dir); } catch (Failure f) {
             m.put("state", "damaged");
@@ -185,6 +201,11 @@ final class StatusJson {
         }
         m.put("state", "dropped");
         m.put("state_text", "Rebalanced by " + Engine.byVersion(mi.dir) + ". This version has no changes for this mod. Click Apply to put its original files back.");
+    }
+
+    static String selfFrom(Checks.Manifest man, String id) {
+        for (Checks.Supported s : man.supported) if (s.id.equals(id)) return s.selfFrom;
+        return null;
     }
 
     static String supportedName(Checks.Manifest man, String id) {

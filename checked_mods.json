@@ -1,5 +1,5 @@
 {
-  "about": "Mods that were checked for Survival Mode and need no change. The tool supports them at any version and changes nothing in them. The build lists them in the manifest and in the README.",
+  "about": "Mods that were checked for Survival Mode and need no change. The tool supports them at any version and changes nothing in them. The build lists them in the manifest and in the README. A mod with \"balances_itself_from\" was changed by earlier versions of the tool and balances for Survival Mode itself from that version of the mod; the tool says so in place of \"needs no change\".",
   "mods": [
     {
       "id": "patchlib",
@@ -71,7 +71,8 @@
     },
     {
       "id": "IndEvo",
-      "name": "Industrial.Evolution"
+      "name": "Industrial.Evolution",
+      "balances_itself_from": "5.1.a"
     },
     {
       "id": "JaydeeProficiencies",
@@ -107,7 +108,8 @@
     },
     {
       "id": "nexerelin",
-      "name": "Nexerelin"
+      "name": "Nexerelin",
+      "balances_itself_from": "0.12.3"
     },
     {
       "id": "nomadic_fleet",
@@ -127,7 +129,8 @@
     },
     {
       "id": "assortment_of_things",
-      "name": "Random Assortment of Things"
+      "name": "Random Assortment of Things",
+      "balances_itself_from": "3.5.0"
     },
     {
       "id": "refitfilters",
@@ -135,7 +138,8 @@
     },
     {
       "id": "second_in_command",
-      "name": "Second-in-Command"
+      "name": "Second-in-Command",
+      "balances_itself_from": "2.2.0"
     },
     {
       "id": "sicdustkeeper",
@@ -143,7 +147,8 @@
     },
     {
       "id": "secretsofthefrontier",
-      "name": "Secrets of the Frontier"
+      "name": "Secrets of the Frontier",
+      "balances_itself_from": "0.15.3"
     },
     {
       "id": "swp",

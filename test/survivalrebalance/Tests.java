@@ -98,7 +98,7 @@ public final class Tests {
                 pass++;
             } catch (Throwable t) {
                 fail++;
-                failures.add(e.getKey() + ": " + t);
+                failures.add(e.getKey() + ": " + causes(t));
             }
         }
         for (String f : failures) System.out.println("FAIL  " + f);
@@ -106,6 +106,21 @@ public final class Tests {
         summed = true;
         try { Files2.deleteTree(tmp); } catch (Failure ignored) {}
         System.exit(fail == 0 ? 0 : 1);
+    }
+
+    /**
+     * A failure with its causes and where the last one was thrown: invokeAndWait and reflection
+     * wrap the real exception, and the wrapper's own text says nothing.
+     */
+    static String causes(Throwable t) {
+        StringBuilder b = new StringBuilder(String.valueOf(t));
+        Throwable last = t;
+        for (int i = 0; i < 10 && last.getCause() != null && last.getCause() != last; i++) {
+            last = last.getCause();
+            b.append("\n      caused by: ").append(last);
+        }
+        if (last != t && last.getStackTrace().length > 0) b.append("\n      at ").append(last.getStackTrace()[0]);
+        return b.toString();
     }
 
     static void check(boolean c, String msg) { if (!c) throw new AssertionError(msg); }

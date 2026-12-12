@@ -50,6 +50,8 @@ final class SwitchTests {
         t.put("switch: status --json counts a dropped mod and a monitor to replace as Apply's work", SwitchTests::statusWork);
         t.put("switch: the window after a switch that leaves only a dropped mod", SwitchTests::windowAfterSwitch);
         t.put("switch: 1.3.4 patched a mod that 1.3.5 has no patch for: Apply puts it back and it is an unknown mod", SwitchTests::droppedNextVersion);
+        t.put("switch: a dropped mod's saved settings, its folder replaced by the mod's new release: Apply and Undo put them back from the tool's record", SwitchTests::droppedSavedReplaced);
+        t.put("switch: a dropped mod's saved settings, its folder still the patched one: Apply puts them back", SwitchTests::droppedSavedKept);
         t.put("switch: one version, built with and without one mod's patch, on the same game and back", SwitchTests::sameVersionOneMore);
     }
 
@@ -88,6 +90,60 @@ final class SwitchTests {
             Map<String, Object> d = json();
             check(String.valueOf(d.get("unsupported")).contains("sol_mod") && Boolean.FALSE.equals(d.get("apply_has_work")), "sol_mod is now a mod the tool does not know, and Apply has nothing left: " + d);
             check(run(root, tool, neu, "undo") == 0 && pristine(root, before), "undo by 1.3.5: pristine: " + out);
+        } finally { restoreHistory(); }
+    }
+
+    static void droppedSavedReplaced() throws Exception {
+        droppedSaved(true, "apply");
+        droppedSaved(true, "undo");
+    }
+
+    static void droppedSavedKept() throws Exception { droppedSaved(false, "apply"); }
+
+    /**
+     * 1.4.1 rebalanced sol_mod and changed its saved LunaLib setting. 1.5.0 has no patch for it and
+     * lists it as checked, as it does for a mod that now balances for Survival Mode itself. With
+     * replaced, the player deleted the mod's folder and installed its new release before 1.5.0 ran,
+     * so only the tool's record in saves\common still knows the original value.
+     */
+    @SuppressWarnings("unchecked")
+    static void droppedSaved(boolean replaced, String cmd) throws Exception {
+        String at = (replaced ? "folder replaced, " : "folder kept, ") + cmd + ": ";
+        Path root = game(), tool = root.resolve("tool");
+        Path sf = root.resolve("saves/common/LunaSettings/sol_mod.json.data"), rec = root.resolve("saves/common").resolve(Saves.RECORD);
+        String pristine = Tests.read(sf);
+        Path old = release("1.4.1", Map.of("fx_mod.json", Tests.patchJson(false), "sol_mod.json", SOL), BAT_OLD);
+        Path neu = release("1.5.0", Map.of("fx_mod.json", Tests.patchJson(false)), BAT_NEW);
+        write(neu, "app/manifest.json", "{\"tool_version\": \"1.5.0\", \"game_version\": \"0.98.5a-RC7\", \"checked_mods\": [\"sol_mod\"],"
+                + " \"supported\": [{\"id\": \"sol_mod\", \"name\": \"Sol Mod\", \"any_version\": true, \"changes\": 0}]}");
+        withHistory(history(old, neu));
+        try {
+            unzip(old, tool, false);
+            check(run(root, tool, old, "apply") == 0 && Tests.read(sf).contains("\"fx_mult\": 0.5") && Tests.read(rec).contains("sol_mod"), at + "1.4.1 changed the saved setting and recorded it: " + out);
+            if (replaced) {
+                Files2.deleteTree(sol(root));
+                Tests.writeMod(sol(root), "2.0");
+                Path mi = sol(root).resolve("mod_info.json");
+                Files.writeString(mi, Files.readString(mi).replace("fx_mod", "sol_mod").replace("Fx Mod", "Sol Mod"));
+            }
+            unzip(neu, tool, false);
+            if (replaced) {
+                run(root, tool, neu, "status", "--json");
+                Map<String, Object> d = json(), sol = GuiTests.mod(d, "sol_mod");
+                String text = String.valueOf(sol == null ? null : sol.get("state_text"));
+                check(sol != null && "dropped".equals(sol.get("state")) && text.contains("saved settings") && !text.contains("needs no change"), at + "the window row does not say checked while the saved settings are stale: " + sol);
+                check(((List<Object>) d.get("apply_todo")).contains("Sol Mod") && Boolean.TRUE.equals(d.get("undo_has_work")), at + "Apply and Undo have work: " + d);
+                run(root, tool, neu, "status");
+                check(out.contains("Sol Mod: its saved settings still hold what another version of the tool wrote") && out.contains("  To put back        1   Sol Mod"), at + "status says so: " + out);
+                check(Tests.read(sf).contains("\"fx_mult\": 0.5"), at + "status changes nothing");
+            }
+            check(run(root, tool, neu, cmd) == 0 && out.contains("Saved setting restored: sol_mod fx_mult: 0.5 -> 0.75"), at + "1.5.0 says it put the saved setting back: " + out);
+            check(Tests.read(sf).equals(pristine), at + "the saved file holds the original value again: " + Tests.read(sf));
+            check(!Files.exists(rec) || !Tests.read(rec).contains("sol_mod"), at + "the record no longer names sol_mod: " + (Files.exists(rec) ? Tests.read(rec) : ""));
+            check(cmd.equals("undo") || Tests.read(rec).contains("fx_mod"), at + "fx_mod, which still has a patch, keeps its record");
+            run(root, tool, neu, "status", "--json");
+            Map<String, Object> d = json(), sol = GuiTests.mod(d, "sol_mod");
+            check(sol != null && "checked".equals(sol.get("state")) && !((List<Object>) d.get("apply_todo")).contains("Sol Mod"), at + "then the row says checked, and Apply has nothing for it: " + sol);
         } finally { restoreHistory(); }
     }
 

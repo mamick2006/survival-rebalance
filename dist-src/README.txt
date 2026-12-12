@@ -68,7 +68,8 @@ enabled.
 
 A mod the tool changes is supported at each version listed here. The tool
 skips any other version of it. A mod that needs no change is supported at
-any version.
+any version. A mod that balances for Survival Mode itself is listed from the
+version that does so, and the tool changes no version of it.
 
 @SUPPORTED_MODS@
 
