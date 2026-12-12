@@ -117,17 +117,17 @@ customize.txt has three kinds of line:
 You can set strength for everything (all:strength), for one mod
 (some_mod:strength) or for one change. The most specific line wins.
 
-Example 1. You want the whole rebalance at three quarters, but the price of
-hiring an executive officer exactly as designed:
+Example 1. You want the whole rebalance at three quarters, but the base pay
+of a commission exactly as designed:
 
    all:strength = 0.75
-   second_in_command:xo-hire-price = 1
+   privateering:priv-stipend-tenth = 1
 
 Example 2. You want to pick a number yourself. app\status.bat lists each
 change's ops by number (#0, #1, and so on) with the values they write. This
-line makes op #0 of that change write 60000 instead of 100000:
+line makes op #2 of that change write 3000 instead of 1500:
 
-   second_in_command:xo-hire-price#0 = 60000
+   privateering:priv-stipend-tenth#2 = 3000
 
 The tool writes your value exactly as you typed it. If a tooltip shows the
 same number, change it too: status lists the change's other ops, so you can

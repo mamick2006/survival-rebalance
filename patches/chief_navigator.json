@@ -4,7 +4,8 @@
   "mod_name": "Chief Navigator",
   "tested_versions": [
     "0.5.1",
-    "0.6.6"
+    "0.6.6",
+    "0.6.7"
   ],
   "changes": [
     {
@@ -46,6 +47,75 @@
             0
           ],
           "method_fp": "b8b2b596e4781402"
+        }
+      ]
+    },
+    {
+      "id": "cn-gramato-sales-pay",
+      "title": "Gramato Sales pays 50 credits a month, not 500",
+      "why": "It is monthly pay for no work, and Survival pays a tenth of commission income and drops the Galatia stipend.",
+      "before": "500 credits a month once Sinni's main sequence scene is done",
+      "after": "50 credits a month",
+      "ops": [
+        {
+          "op": "class_const",
+          "jar": "jars/ChiefNavigator.jar",
+          "class": "chiefnavigator/quest/GramatoSalesIncome",
+          "method": "reportEconomyTick",
+          "type": "float",
+          "from": 500.0,
+          "to": 50.0,
+          "count": 1,
+          "at": {
+            "0.5.1": null,
+            "0.6.6": null
+          },
+          "method_fp": "6e737c0cee2c6551"
+        },
+        {
+          "op": "class_const",
+          "jar": "jars/ChiefNavigator.jar",
+          "class": "chiefnavigator/quest/GramatoSalesIncome",
+          "method": "createTooltip",
+          "type": "float",
+          "from": 500.0,
+          "to": 50.0,
+          "count": 1,
+          "at": {
+            "0.5.1": null,
+            "0.6.6": null
+          },
+          "method_fp": "e5f221c4b2231e17"
+        },
+        {
+          "op": "line_sub",
+          "file": "data/campaign/rules.csv",
+          "line_sha256": "fd07bb74460128dd5cb88a2cdd719acbc5984345264c06e9f8e799793b5be9cf",
+          "subs": [
+            [
+              "+500 credits",
+              "+50 credits"
+            ]
+          ],
+          "at": {
+            "0.5.1": null,
+            "0.6.6": null
+          }
+        },
+        {
+          "op": "line_sub",
+          "file": "data/campaign/rules.csv",
+          "line_sha256": "5745a255c04f110f55e315f55cd34e69a207e404c31a7e69c1e3d01bfaaf8e91",
+          "subs": [
+            [
+              "+500 credits",
+              "+50 credits"
+            ]
+          ],
+          "at": {
+            "0.5.1": null,
+            "0.6.6": null
+          }
         }
       ]
     }

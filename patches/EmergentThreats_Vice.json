@@ -4,7 +4,8 @@
   "mod_name": "Emergent Threats",
   "tested_versions": [
     "1.4.3",
-    "1.5.0"
+    "1.5.0",
+    "1.5.1"
   ],
   "changes": [
     {

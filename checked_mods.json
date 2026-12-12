@@ -70,6 +70,10 @@
       "name": "Hullmods - Renewed"
     },
     {
+      "id": "IndEvo",
+      "name": "Industrial.Evolution"
+    },
+    {
       "id": "JaydeeProficiencies",
       "name": "JaydeeProficiencies"
     },
@@ -102,6 +106,10 @@
       "name": "Mamick Crossmod Demo"
     },
     {
+      "id": "nexerelin",
+      "name": "Nexerelin"
+    },
+    {
       "id": "nomadic_fleet",
       "name": "Nomad Flotilla"
     },
@@ -118,12 +126,24 @@
       "name": "Project Arondight"
     },
     {
+      "id": "assortment_of_things",
+      "name": "Random Assortment of Things"
+    },
+    {
       "id": "refitfilters",
       "name": "Refit Filters"
     },
     {
+      "id": "second_in_command",
+      "name": "Second-in-Command"
+    },
+    {
       "id": "sicdustkeeper",
       "name": "Second-in-Command: Dustkeeper"
+    },
+    {
+      "id": "secretsofthefrontier",
+      "name": "Secrets of the Frontier"
     },
     {
       "id": "swp",

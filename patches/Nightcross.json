@@ -3,7 +3,8 @@
   "mod_id": "Nightcross",
   "mod_name": "Nightcross Armory",
   "tested_versions": [
-    "2.2.0"
+    "2.2.0",
+    "2.2.2"
   ],
   "changes": [
     {

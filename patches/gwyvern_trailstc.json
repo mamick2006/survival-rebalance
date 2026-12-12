@@ -3,7 +3,8 @@
   "mod_id": "gwyvern_trailstc",
   "mod_name": "Trails of Tooth and Claw",
   "tested_versions": [
-    "v1.3.0"
+    "v1.3.0",
+    "v1.3.1"
   ],
   "changes": [
     {

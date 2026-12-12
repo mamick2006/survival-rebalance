@@ -4,7 +4,8 @@
   "mod_name": "Exiled Sector",
   "tested_versions": [
     "0.12.7",
-    "0.13.0"
+    "0.13.0",
+    "0.15.4"
   ],
   "changes": [
     {
@@ -36,6 +37,10 @@
             "0.13.0": {
               "count": 4,
               "method_fp": "1ab9d7d9d26c398c"
+            },
+            "0.15.4": {
+              "count": 5,
+              "method_fp": "8404d4439ebe7936"
             }
           },
           "method_fp": "e732bf3321a8bb66"
@@ -78,12 +83,16 @@
           "which": [
             1
           ],
-          "method_fp": "e732bf3321a8bb66",
           "at": {
+            "0.15.4": {
+              "count": 12,
+              "method_fp": "8404d4439ebe7936"
+            },
             "0.13.0": {
               "method_fp": "1ab9d7d9d26c398c"
             }
-          }
+          },
+          "method_fp": "e732bf3321a8bb66"
         },
         {
           "op": "class_const",
@@ -148,6 +157,9 @@
           "at": {
             "0.13.0": {
               "method_fp": "1ab9d7d9d26c398c"
+            },
+            "0.15.4": {
+              "method_fp": "8404d4439ebe7936"
             }
           }
         },
@@ -164,6 +176,9 @@
           "at": {
             "0.13.0": {
               "method_fp": "1ab9d7d9d26c398c"
+            },
+            "0.15.4": {
+              "method_fp": "8404d4439ebe7936"
             }
           }
         },
@@ -180,6 +195,9 @@
           "at": {
             "0.13.0": {
               "method_fp": "1ab9d7d9d26c398c"
+            },
+            "0.15.4": {
+              "method_fp": "8404d4439ebe7936"
             }
           }
         },
@@ -201,6 +219,12 @@
                 4
               ],
               "method_fp": "1ab9d7d9d26c398c"
+            },
+            "0.15.4": {
+              "which": [
+                4
+              ],
+              "method_fp": "8404d4439ebe7936"
             }
           },
           "method_fp": "e732bf3321a8bb66"
@@ -281,6 +305,9 @@
           "at": {
             "0.13.0": {
               "method_fp": "e86062f4d0de256e"
+            },
+            "0.15.4": {
+              "method_fp": "c3c9250a2bfbce3b"
             }
           }
         },
@@ -293,6 +320,12 @@
           "from": 30,
           "to": 100,
           "count": 1,
+          "at": {
+            "0.15.4": {
+              "class": "exiledsector/skills/npc/level/NpcTreeConfig",
+              "method_fp": "346e591ee4560768"
+            }
+          },
           "method_fp": "1345bcbbaa825a0d"
         }
       ]
@@ -327,6 +360,9 @@
           "at": {
             "0.13.0": {
               "class": "exiledsector/items/schematic/LogisticsSchematicItemPlugin"
+            },
+            "0.15.4": {
+              "class": "exiledsector/items/schematic/LogisticsSchematicItemPlugin"
             }
           },
           "method_fp": "c21933aee57f8425"
@@ -351,7 +387,18 @@
             "magnitude"
           ],
           "expect": -5,
-          "set": -4
+          "set": -4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                183,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -364,7 +411,18 @@
             "magnitude"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                46,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -378,7 +436,19 @@
             "magnitude"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                46,
+                "integrated",
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -392,7 +462,55 @@
             "magnitude"
           ],
           "expect": -15,
-          "set": -7
+          "set": -7,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                64,
+                "integrated",
+                "effects",
+                3,
+                "magnitude"
+              ]
+            }
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            65,
+            "integrated",
+            "effects",
+            3,
+            "magnitude"
+          ],
+          "expect": -15,
+          "set": -7,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            66,
+            "integrated",
+            "effects",
+            3,
+            "magnitude"
+          ],
+          "expect": -15,
+          "set": -7,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
         }
       ]
     },
@@ -613,7 +731,8 @@
           "csv": false,
           "set": "25",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -626,7 +745,8 @@
           "to": 25,
           "count": 1,
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           },
           "method_fp": "1526f146d506c1e9"
         },
@@ -640,7 +760,8 @@
           "to": 25,
           "count": 1,
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           },
           "method_fp": "cbe3bcb6a837318e"
         },
@@ -737,7 +858,8 @@
           "csv": false,
           "set": "2",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -750,7 +872,8 @@
           "to": 2,
           "count": 1,
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           },
           "method_fp": "3c9ac86b27a3e2a3"
         },
@@ -764,7 +887,8 @@
           "to": 2,
           "count": 1,
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           },
           "method_fp": "32b673a713d94c87"
         },
@@ -800,7 +924,8 @@
           "expect": "1.2",
           "set": "0.3",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -813,7 +938,8 @@
           "expect": "0.8",
           "set": "0.2",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -826,7 +952,8 @@
           "expect": "0.4",
           "set": "0.1",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -839,7 +966,8 @@
           "expect": "0.12",
           "set": "0.03",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -852,7 +980,8 @@
           "expect": "0.0332",
           "set": "0.0083",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -865,7 +994,8 @@
           "expect": "0.0252",
           "set": "0.0063",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -878,7 +1008,8 @@
           "expect": "0.0252",
           "set": "0.0063",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -891,7 +1022,8 @@
           "expect": "0.0168",
           "set": "0.0042",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -904,7 +1036,8 @@
           "expect": "0.0028",
           "set": "0.0007",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -917,7 +1050,8 @@
           "expect": "0.04",
           "set": "0.01",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -930,7 +1064,8 @@
           "expect": "0.04",
           "set": "0.01",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1067,6 +1202,9 @@
           "at": {
             "0.13.0": {
               "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
+              "column": "hullItemUniqueChance"
             }
           }
         },
@@ -1112,6 +1250,9 @@
           "at": {
             "0.13.0": {
               "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
+              "column": "hullItemUniqueChance"
             }
           }
         },
@@ -1157,6 +1298,9 @@
           "at": {
             "0.13.0": {
               "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
+              "column": "hullItemUniqueChance"
             }
           }
         },
@@ -1201,6 +1345,9 @@
           "set": "0.172",
           "at": {
             "0.13.0": {
+              "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
               "column": "hullItemUniqueChance"
             }
           }
@@ -1307,6 +1454,9 @@
           "at": {
             "0.13.0": {
               "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
+              "column": "hullItemUniqueChance"
             }
           }
         },
@@ -1351,6 +1501,9 @@
           "set": "0.01",
           "at": {
             "0.13.0": {
+              "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
               "column": "hullItemUniqueChance"
             }
           }
@@ -1775,7 +1928,8 @@
           "expect_sha256": "e7363d6347a4b998eaef69c16d5128b0d98b33a30e63d8ae5735a0b9b1e0553b",
           "set": "0.5;0.4;0.25;0.125;0.05",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1788,7 +1942,8 @@
           "expect": "0.25",
           "set": "0.125",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1801,7 +1956,8 @@
           "expect_sha256": "c9161524961c3ae627bf7a87b2cb844874da742f57e0f081427de4c33adeee34",
           "set": "0.5;0.3;0.15;0.075",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1814,7 +1970,8 @@
           "expect": "0.1",
           "set": "0.05",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1827,7 +1984,8 @@
           "expect": "20",
           "set": "6",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1840,7 +1998,8 @@
           "expect": "30",
           "set": "9",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1863,7 +2022,8 @@
           "expect_sha256": "738bd33f536088f7dd1194c2d6767e5e4ded598322740d6b4bbac304c2e87064",
           "set": "0.5;0.25;0.1",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1876,7 +2036,8 @@
           "expect": "0.02",
           "set": "0.01",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1889,7 +2050,8 @@
           "expect": "15",
           "set": "4",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1902,7 +2064,8 @@
           "expect": "22",
           "set": "7",
           "at": {
-            "0.13.0": null
+            "0.13.0": null,
+            "0.15.4": null
           }
         },
         {
@@ -1926,6 +2089,9 @@
           "set": "0.01",
           "at": {
             "0.13.0": {
+              "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
               "column": "hullItemUniqueChance"
             }
           }
@@ -1971,6 +2137,9 @@
           "set": "0.01",
           "at": {
             "0.13.0": {
+              "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
               "column": "hullItemUniqueChance"
             }
           }
@@ -2016,6 +2185,9 @@
           "set": "0.125",
           "at": {
             "0.13.0": {
+              "column": "hullItemUniqueChance"
+            },
+            "0.15.4": {
               "column": "hullItemUniqueChance"
             }
           }
@@ -2427,6 +2599,12 @@
           "from": 0,
           "to": 1,
           "count": 1,
+          "at": {
+            "0.15.4": {
+              "class": "exiledsector/skills/npc/level/NpcTreeConfig",
+              "method_fp": "dd96ae640a4cb33b"
+            }
+          },
           "method_fp": "4fbb6979a08b38e6"
         },
         {
@@ -2441,12 +2619,16 @@
           "which": [
             4
           ],
-          "method_fp": "3c3bd1978a10f870",
           "at": {
+            "0.15.4": {
+              "count": 13,
+              "method_fp": "c3c9250a2bfbce3b"
+            },
             "0.13.0": {
               "method_fp": "e86062f4d0de256e"
             }
-          }
+          },
+          "method_fp": "3c3bd1978a10f870"
         }
       ]
     },
@@ -2475,12 +2657,16 @@
           "which": [
             0
           ],
-          "method_fp": "3c3bd1978a10f870",
           "at": {
+            "0.15.4": {
+              "count": 3,
+              "method_fp": "c3c9250a2bfbce3b"
+            },
             "0.13.0": {
               "method_fp": "e86062f4d0de256e"
             }
-          }
+          },
+          "method_fp": "3c3bd1978a10f870"
         },
         {
           "op": "class_const",
@@ -2491,7 +2677,12 @@
           "from": 1.0,
           "to": 1.1,
           "count": 1,
-          "method_fp": "7cf2b2f33eb4eae0"
+          "method_fp": "7cf2b2f33eb4eae0",
+          "at": {
+            "0.15.4": {
+              "method_fp": "06a57a66da46e42a"
+            }
+          }
         },
         {
           "op": "luna",
@@ -2512,6 +2703,9 @@
           "at": {
             "0.13.0": {
               "method_fp": "e86062f4d0de256e"
+            },
+            "0.15.4": {
+              "method_fp": "c3c9250a2bfbce3b"
             }
           }
         },
@@ -2524,7 +2718,12 @@
           "from": 60,
           "to": 30,
           "count": 1,
-          "method_fp": "7cf2b2f33eb4eae0"
+          "method_fp": "7cf2b2f33eb4eae0",
+          "at": {
+            "0.15.4": {
+              "method_fp": "06a57a66da46e42a"
+            }
+          }
         },
         {
           "op": "luna",
@@ -2545,6 +2744,9 @@
           "at": {
             "0.13.0": {
               "method_fp": "e86062f4d0de256e"
+            },
+            "0.15.4": {
+              "method_fp": "c3c9250a2bfbce3b"
             }
           }
         },
@@ -2557,7 +2759,12 @@
           "from": 15,
           "to": 5,
           "count": 1,
-          "method_fp": "7cf2b2f33eb4eae0"
+          "method_fp": "7cf2b2f33eb4eae0",
+          "at": {
+            "0.15.4": {
+              "method_fp": "06a57a66da46e42a"
+            }
+          }
         }
       ]
     },
@@ -2579,7 +2786,18 @@
             "magnitude"
           ],
           "expect": 30,
-          "set": 15
+          "set": 15,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                197,
+                "effects",
+                1,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2593,7 +2811,19 @@
             "magnitude"
           ],
           "expect": 30,
-          "set": 15
+          "set": 15,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                197,
+                "integrated",
+                "effects",
+                1,
+                "magnitude"
+              ]
+            }
+          }
         }
       ]
     },
@@ -2628,7 +2858,18 @@
             "magnitude"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                26,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2641,7 +2882,18 @@
             "magnitude"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                28,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2654,7 +2906,18 @@
             "magnitude"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                29,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2667,7 +2930,18 @@
             "magnitude"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                90,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2680,7 +2954,18 @@
             "magnitude"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                276,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2693,7 +2978,18 @@
             "magnitude"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                124,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2706,7 +3002,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                34,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2732,7 +3039,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                8,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2745,7 +3063,18 @@
             "magnitude"
           ],
           "expect": -15,
-          "set": -12
+          "set": -12,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                32,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2758,7 +3087,18 @@
             "magnitude"
           ],
           "expect": 20,
-          "set": 15
+          "set": 15,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                33,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2771,7 +3111,18 @@
             "magnitude"
           ],
           "expect": 15,
-          "set": 12
+          "set": 12,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                159,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2784,7 +3135,18 @@
             "magnitude"
           ],
           "expect": 25,
-          "set": 20
+          "set": 20,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                160,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2797,7 +3159,18 @@
             "magnitude"
           ],
           "expect": 25,
-          "set": 20
+          "set": 20,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                160,
+                "effects",
+                1,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2810,7 +3183,18 @@
             "magnitude"
           ],
           "expect": -5,
-          "set": -4
+          "set": -4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                164,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2823,7 +3207,18 @@
             "magnitude"
           ],
           "expect": -10,
-          "set": -8
+          "set": -8,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                165,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2836,7 +3231,18 @@
             "magnitude"
           ],
           "expect": -20,
-          "set": -15
+          "set": -15,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                168,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2849,7 +3255,20 @@
             "magnitude"
           ],
           "expect": 20,
-          "set": 15
+          "set": 15,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                169,
+                "effects",
+                0,
+                "magnitude"
+              ],
+              "expect": 10,
+              "set": 8
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2862,7 +3281,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                171,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2875,7 +3305,18 @@
             "magnitude"
           ],
           "expect": 10,
-          "set": 8
+          "set": 8,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                176,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2888,7 +3329,18 @@
             "magnitude"
           ],
           "expect": 10,
-          "set": 8
+          "set": 8,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                176,
+                "effects",
+                1,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2901,7 +3353,18 @@
             "magnitude"
           ],
           "expect": 25,
-          "set": 20
+          "set": 20,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                181,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2914,7 +3377,18 @@
             "magnitude"
           ],
           "expect": 25,
-          "set": 20
+          "set": 20,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                195,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2927,7 +3401,18 @@
             "magnitude"
           ],
           "expect": -10,
-          "set": -8
+          "set": -8,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                198,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2940,7 +3425,18 @@
             "magnitude"
           ],
           "expect": -3,
-          "set": -2
+          "set": -2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                88,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2953,7 +3449,18 @@
             "magnitude"
           ],
           "expect": -3,
-          "set": -2
+          "set": -2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                178,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2966,7 +3473,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                177,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2979,7 +3497,18 @@
             "magnitude"
           ],
           "expect": 4,
-          "set": 3
+          "set": 3,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                180,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -2992,7 +3521,18 @@
             "magnitude"
           ],
           "expect": -5,
-          "set": -4
+          "set": -4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                192,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3005,7 +3545,18 @@
             "magnitude"
           ],
           "expect": -4,
-          "set": -3
+          "set": -3,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                193,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3018,7 +3569,18 @@
             "magnitude"
           ],
           "expect": 20,
-          "set": 15
+          "set": 15,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                194,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3031,7 +3593,18 @@
             "magnitude"
           ],
           "expect": 20,
-          "set": 15
+          "set": 15,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                194,
+                "effects",
+                1,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3044,7 +3617,18 @@
             "magnitude"
           ],
           "expect": -5,
-          "set": -4
+          "set": -4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                245,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3057,7 +3641,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                284,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3070,7 +3665,18 @@
             "magnitude"
           ],
           "expect": 10,
-          "set": 8
+          "set": 8,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                179,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3083,7 +3689,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                125,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3096,7 +3713,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                182,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3109,7 +3737,18 @@
             "magnitude"
           ],
           "expect": -5,
-          "set": -4
+          "set": -4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                182,
+                "effects",
+                1,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3122,7 +3761,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                199,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3135,7 +3785,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                200,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3148,7 +3809,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                167,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3161,7 +3833,18 @@
             "magnitude"
           ],
           "expect": -5,
-          "set": -4
+          "set": -4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                293,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3174,7 +3857,18 @@
             "magnitude"
           ],
           "expect": -5,
-          "set": -4
+          "set": -4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                295,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3187,7 +3881,18 @@
             "magnitude"
           ],
           "expect": 10,
-          "set": 8
+          "set": 8,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                298,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3200,7 +3905,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                127,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3213,7 +3929,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                128,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3226,7 +3953,18 @@
             "magnitude"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                129,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3239,7 +3977,18 @@
             "magnitude"
           ],
           "expect": 10,
-          "set": 8
+          "set": 8,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                287,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3304,7 +4053,18 @@
             "frigate"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                163,
+                "hullSizeEffects",
+                0,
+                "frigate"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3317,7 +4077,18 @@
             "destroyer"
           ],
           "expect": 4,
-          "set": 3
+          "set": 3,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                163,
+                "hullSizeEffects",
+                0,
+                "destroyer"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3330,7 +4101,18 @@
             "cruiser"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                163,
+                "hullSizeEffects",
+                0,
+                "cruiser"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3343,7 +4125,18 @@
             "capitalShip"
           ],
           "expect": 6,
-          "set": 5
+          "set": 5,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                163,
+                "hullSizeEffects",
+                0,
+                "capitalShip"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3356,7 +4149,18 @@
             "frigate"
           ],
           "expect": 3,
-          "set": 2
+          "set": 2,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                163,
+                "hullSizeEffects",
+                1,
+                "frigate"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3369,7 +4173,18 @@
             "destroyer"
           ],
           "expect": 4,
-          "set": 3
+          "set": 3,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                163,
+                "hullSizeEffects",
+                1,
+                "destroyer"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3382,7 +4197,18 @@
             "cruiser"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                163,
+                "hullSizeEffects",
+                1,
+                "cruiser"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3395,7 +4221,18 @@
             "capitalShip"
           ],
           "expect": 6,
-          "set": 5
+          "set": 5,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                163,
+                "hullSizeEffects",
+                1,
+                "capitalShip"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3408,7 +4245,18 @@
             "frigate"
           ],
           "expect": 6,
-          "set": 5
+          "set": 5,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                166,
+                "hullSizeEffects",
+                0,
+                "frigate"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3421,7 +4269,18 @@
             "destroyer"
           ],
           "expect": 5,
-          "set": 4
+          "set": 4,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                166,
+                "hullSizeEffects",
+                0,
+                "destroyer"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3434,7 +4293,18 @@
             "cruiser"
           ],
           "expect": 4,
-          "set": 3
+          "set": 3,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                166,
+                "hullSizeEffects",
+                0,
+                "cruiser"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3447,7 +4317,18 @@
             "capitalShip"
           ],
           "expect": 4,
-          "set": 3
+          "set": 3,
+          "at": {
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                166,
+                "hullSizeEffects",
+                0,
+                "capitalShip"
+              ]
+            }
+          }
         },
         {
           "op": "json_value",
@@ -3462,7 +4343,16 @@
           "expect": 2,
           "set": 1.5,
           "at": {
-            "0.12.7": null
+            "0.12.7": null,
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                31,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
           }
         },
         {
@@ -3478,7 +4368,254 @@
           "expect": 5,
           "set": 4,
           "at": {
-            "0.12.7": null
+            "0.12.7": null,
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                299,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            7,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 10,
+          "set": 8,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            27,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 3,
+          "set": 2,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            27,
+            "effects",
+            1,
+            "magnitude"
+          ],
+          "expect": 3,
+          "set": 2,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            89,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": -3,
+          "set": -2,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            89,
+            "effects",
+            1,
+            "magnitude"
+          ],
+          "expect": -3,
+          "set": -2,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            130,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 10,
+          "set": 8,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            131,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 10,
+          "set": 8,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            394,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": -3,
+          "set": -2,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            395,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 5,
+          "set": 4,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            396,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 5,
+          "set": 4,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            404,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 20,
+          "set": 15,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            405,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 4,
+          "set": 3,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            389,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 5,
+          "set": 4,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          }
+        },
+        {
+          "op": "json_value",
+          "file": "data/skilltrees/skill_types.json",
+          "path": [
+            "skillTypes",
+            390,
+            "effects",
+            0,
+            "magnitude"
+          ],
+          "expect": 8,
+          "set": 6,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
           }
         }
       ]
@@ -3608,7 +4745,12 @@
               "7:13",
               "4:7"
             ]
-          ]
+          ],
+          "at": {
+            "0.15.4": {
+              "expect_sha256": "3537f455925f1709c3209a7170b92193615490ec64fde44bb3f1ce9472da4fcd"
+            }
+          }
         },
         {
           "op": "csv_cell_sub",
@@ -3653,7 +4795,14 @@
               "5:10",
               "3:5"
             ]
-          ]
+          ],
+          "at": {
+            "0.15.4": {
+              "key": {
+                "id": "DAMAGE_TO_CAPITAL_PERCENT_CREW_QUARTERS"
+              }
+            }
+          }
         },
         {
           "op": "csv_cell_sub",
@@ -3668,7 +4817,14 @@
               "5:10",
               "3:5"
             ]
-          ]
+          ],
+          "at": {
+            "0.15.4": {
+              "key": {
+                "id": "DAMAGE_TO_CRUISER_PERCENT_CREW_QUARTERS"
+              }
+            }
+          }
         },
         {
           "op": "csv_cell_sub",
@@ -3683,7 +4839,14 @@
               "5:10",
               "3:5"
             ]
-          ]
+          ],
+          "at": {
+            "0.15.4": {
+              "key": {
+                "id": "DAMAGE_TO_FRIGATE_PERCENT_CREW_QUARTERS"
+              }
+            }
+          }
         },
         {
           "op": "csv_cell_sub",
@@ -3698,7 +4861,14 @@
               "5:10",
               "3:5"
             ]
-          ]
+          ],
+          "at": {
+            "0.15.4": {
+              "key": {
+                "id": "DAMAGE_TO_DESTROYER_PERCENT_CREW_QUARTERS"
+              }
+            }
+          }
         },
         {
           "op": "csv_cell_sub",
@@ -3728,7 +4898,15 @@
               "-10:-5",
               "-5:-3"
             ]
-          ]
+          ],
+          "at": {
+            "0.15.4": {
+              "key": {
+                "id": "BEAM_WEAPON_FLUX_COST_MULT_REACTOR"
+              },
+              "expect_sha256": "7e5fb8029efa8e4984924af77ba0250ae64c675180f0cb0bb4b3c9a5a6072077"
+            }
+          }
         },
         {
           "op": "csv_cell_sub",
@@ -3874,6 +5052,10 @@
             "0.13.0": {
               "class": "exiledsector/items/schematic/RefitSchematic",
               "method_fp": "4c3ae577dd47aca8"
+            },
+            "0.15.4": {
+              "class": "exiledsector/items/schematic/RefitSchematic",
+              "method_fp": "4c3ae577dd47aca8"
             }
           },
           "method_fp": "0f4f2ad28eb066fe"
@@ -3889,6 +5071,10 @@
           "count": 1,
           "at": {
             "0.13.0": {
+              "class": "exiledsector/items/schematic/RefitSchematic",
+              "method_fp": "4c3ae577dd47aca8"
+            },
+            "0.15.4": {
               "class": "exiledsector/items/schematic/RefitSchematic",
               "method_fp": "4c3ae577dd47aca8"
             }
@@ -3908,6 +5094,10 @@
             "0.13.0": {
               "class": "exiledsector/items/hull/HullUpgradePoints",
               "method_fp": "ebcb5bedc3f10016"
+            },
+            "0.15.4": {
+              "class": "exiledsector/items/hull/HullUpgradePoints",
+              "method_fp": "ebcb5bedc3f10016"
             }
           },
           "method_fp": "1c1ff2db9d9f1877"
@@ -3923,6 +5113,10 @@
           "count": 1,
           "at": {
             "0.13.0": {
+              "class": "exiledsector/items/hull/HullUpgradeRules",
+              "method_fp": "b19c27bebe6b648a"
+            },
+            "0.15.4": {
               "class": "exiledsector/items/hull/HullUpgradeRules",
               "method_fp": "b19c27bebe6b648a"
             }
@@ -3941,6 +5135,9 @@
           "method_fp": "8db90a15ba516308",
           "at": {
             "0.13.0": {
+              "method_fp": "cffac9014f56d98e"
+            },
+            "0.15.4": {
               "method_fp": "cffac9014f56d98e"
             }
           }
@@ -3978,7 +5175,16 @@
           "expect": 10,
           "set": 4,
           "at": {
-            "0.12.7": null
+            "0.12.7": null,
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                307,
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
           }
         },
         {
@@ -3995,7 +5201,79 @@
           "expect": 15,
           "set": 6,
           "at": {
-            "0.12.7": null
+            "0.12.7": null,
+            "0.15.4": {
+              "path": [
+                "skillTypes",
+                307,
+                "integrated",
+                "effects",
+                0,
+                "magnitude"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "market-node-blueprint-stock",
+      "title": "Markets stock a node blueprint a third as often",
+      "why": "Survival sells about a quarter to a third of normal stock.",
+      "before": "30% of military market restocks, 20% of black market restocks",
+      "after": "10% and 7%",
+      "ops": [
+        {
+          "op": "class_const",
+          "jar": "jars/ExiledSector-SkillTree.jar",
+          "class": "exiledsector/items/blueprint/NodeBlueprintStock",
+          "method": "<clinit>",
+          "type": "float",
+          "from": 0.3,
+          "to": 0.1,
+          "count": 1,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          },
+          "method_fp": "56af086d6106f9bf"
+        },
+        {
+          "op": "class_const",
+          "jar": "jars/ExiledSector-SkillTree.jar",
+          "class": "exiledsector/items/blueprint/NodeBlueprintStock",
+          "method": "<clinit>",
+          "type": "float",
+          "from": 0.2,
+          "to": 0.07,
+          "count": 1,
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
+          },
+          "method_fp": "56af086d6106f9bf"
+        }
+      ]
+    },
+    {
+      "id": "market-node-blueprint-price",
+      "title": "Node blueprints cost seven times as much",
+      "why": "A node blueprint opens a notable for every ship, as a modspec opens a hullmod. This matches Survival's 7x hullmod price.",
+      "before": "20,000 credits",
+      "after": "140,000 credits",
+      "ops": [
+        {
+          "op": "csv_cell",
+          "file": "data/campaign/special_items.csv",
+          "key": {
+            "id": "exiledSector_node_blueprint"
+          },
+          "column": "base price",
+          "expect": "20000",
+          "set": "140000",
+          "at": {
+            "0.12.7": null,
+            "0.13.0": null
           }
         }
       ]

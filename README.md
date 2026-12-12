@@ -18,7 +18,7 @@ The list below is written from the patch set when the repository is published. A
 
 <!-- mods:start -->
 
-32 mods with 200 changes, and 42 mods that need no change, at any version.
+28 mods with 130 changes, and 47 mods that need no change, at any version.
 
 | Mod | Mod id | Tested on | Changes |
 |---|---|---|---|
@@ -29,7 +29,7 @@ The list below is written from the patch set when the repository is published. A
 | Astral Ascension | `Planetace_AstralAscension` | 1.2.7 | 1 |
 | Building Menu Overhaul | `bmo` | any version | 0 |
 | Captain's Quarters | `captains_quarters` | any version | 0 |
-| Chief Navigator | `chief_navigator` | 0.5.1, 0.6.6 | 2 |
+| Chief Navigator | `chief_navigator` | 0.5.1, 0.6.6, 0.6.7 | 3 |
 | Combat Chatter | `chatter` | any version | 0 |
 | Console Commands | `lw_console` | any version | 0 |
 | Customizable Star Systems | `customizablestarsystems` | any version | 0 |
@@ -38,15 +38,15 @@ The list below is written from the patch set when the repository is published. A
 | Diable ArmAonics | `diablearmaaonics` | any version | 0 |
 | Diable Avionics Original Flavor | `diableavionics` | any version | 0 |
 | Draconis Fleet | `levianeer_draconis` | 0.7.91 | 4 |
-| Emergent Threats | `EmergentThreats_Vice` | 1.4.3, 1.5.0 | 5 |
-| Emergent Threats: IX Revival | `EmergentThreats_IX_Revival` | 1.4.3, 1.5.0 | 7 |
+| Emergent Threats | `EmergentThreats_Vice` | 1.4.3, 1.5.0, 1.5.1 | 5 |
+| Emergent Threats: IX Revival | `EmergentThreats_IX_Revival` | 1.4.3, 1.5.0, 1.5.1 | 7 |
 | Emergent Threats: Nexerelin IX Loader | `EmergentThreats_IX_Nex` | any version | 0 |
-| Exiled Sector | `exiledSector` | 0.12.7, 0.13.0 | 21 |
+| Exiled Sector | `exiledSector` | 0.12.7, 0.13.0, 0.15.4 | 23 |
 | Expanded Administrators | `zoeyea` | any version | 0 |
 | Gacha Hullmods | `gacha_hullmods` | any version | 0 |
 | Grand.Colonies | `GrandColonies` | any version | 0 |
 | Hullmods - Renewed | `hullmods_renewed` | any version | 0 |
-| Industrial.Evolution | `IndEvo` | 4.1.b | 19 |
+| Industrial.Evolution | `IndEvo` | any version | 0 |
 | JaydeePiracy | `jaydeepiracy` | 6.0.3, 6.1.0 | 4 |
 | JaydeeProficiencies | `JaydeeProficiencies` | any version | 0 |
 | Kadur Remnant | `kadur_remnant` | 3.2.4support3 | 1 |
@@ -60,8 +60,8 @@ The list below is written from the patch set when the repository is published. A
 | More Military Missions | `MoreMilitaryMissions` | 0.5.1 | 1 |
 | N84 Phase Pack | `N84_Phase_Pack` | 0.2.11 | 5 |
 | Navarchy of Tania | `navarchy_of_tania` | 1.4.0 | 11 |
-| Nexerelin | `nexerelin` | 0.12.2x | 19 |
-| Nightcross Armory | `Nightcross` | 2.2.0 | 8 |
+| Nexerelin | `nexerelin` | any version | 0 |
+| Nightcross Armory | `Nightcross` | 2.2.0, 2.2.2 | 8 |
 | Nomad Flotilla | `nomadic_fleet` | any version | 0 |
 | Orky Sector | `looted_sector` | 0.71c | 1 |
 | Particle Engine | `particleengine` | any version | 0 |
@@ -69,13 +69,13 @@ The list below is written from the patch set when the repository is published. A
 | Postmodern Carriers | `su_CarrierHullmod` | any version | 0 |
 | Privateering - Commission Overhaul | `privateering` | 1.0.4 | 7 |
 | Project Arondight | `arondight` | any version | 0 |
-| Random Assortment of Things | `assortment_of_things` | 3.4.1 | 14 |
+| Random Assortment of Things | `assortment_of_things` | any version | 0 |
 | Refit Filters | `refitfilters` | any version | 0 |
 | Salvage Magnet | `salvage_magnet` | 1.2.0 | 1 |
-| Second-in-Command | `second_in_command` | 2.1.2 | 11 |
+| Second-in-Command | `second_in_command` | any version | 0 |
 | Second-in-Command: Auxiliaries | `sic-auxiliaries` | 2.0.0 | 9 |
 | Second-in-Command: Dustkeeper | `sicdustkeeper` | any version | 0 |
-| Secrets of the Frontier | `secretsofthefrontier` | 0.15.2 | 11 |
+| Secrets of the Frontier | `secretsofthefrontier` | any version | 0 |
 | Ship/Weapon Pack | `swp` | any version | 0 |
 | Solsector | `Solsector` | any version | 0 |
 | Special Hullmod Upgrades | `mayu_specialupgrades` | 1.6a | 4 |
@@ -83,21 +83,24 @@ The list below is written from the patch set when the repository is published. A
 | StarUILib | `staruilib` | any version | 0 |
 | Stellar Networks | `stelnet` | 3.3.0 | 1 |
 | Strike Craft Expansion Addon | `SCE` | 1.0.1b | 1 |
+| Strike Craft Expansion Addon | `sce_addon` | 1.1.0 | 1 |
 | Sunrider | `Sunrider` | 0.8.6 | 5 |
 | Takeshido | `takeshido` | 1.0.0 | 3 |
 | Terraforming Made Easy | `terraformingmadeeasy` | 2.10.0, 2.10.6 | 2 |
 | Terrible Pirates | `TerriblePirates` | any version | 0 |
 | Tinyverse - The Wanzer Age | `TVVFW` | any version | 0 |
-| Trails of Tooth and Claw | `gwyvern_trailstc` | v1.3.0 | 1 |
+| Trails of Tooth and Claw | `gwyvern_trailstc` | v1.3.0, v1.3.1 | 1 |
 | True Weapon Stats | `trueweaponstats` | any version | 0 |
 | United Aurora Federation | `uaf` | 0.8.4c | 9 |
 | Unknown Skies | `US` | any version | 0 |
 | Weapon Arcs | `WEAPONARCS` | any version | 0 |
-| Wide Horizons | `WideHorizons` | 1.5.0, 1.5.1a | 1 |
+| Wide Horizons | `WideHorizons` | 1.5.0, 1.5.1a, 1.5.1e | 1 |
 | Wide Horizons - Content | `WideHorizonsContent` | any version | 0 |
 | zz GraphicsLib | `shaderLib` | any version | 0 |
 
 <!-- mods:end -->
+
+Some mods now balance for Survival Mode themselves, and the tool no longer changes them at any version: Nexerelin from 0.12.3, Second-in-Command from 2.2.0, Secrets of the Frontier from 0.15.3, Industrial.Evolution from 5.1.a and Random Assortment of Things from 3.5.0. If an earlier version of the tool rebalanced one of them, Apply puts its original files back.
 
 ## Install
 

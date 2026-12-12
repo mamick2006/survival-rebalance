@@ -48,7 +48,7 @@ public final class GuiShots {
         });
         refresh();
         shot(w.frame.getRootPane(), "start");
-        select("second_in_command");
+        select("privateering");
         shot(w.frame.getRootPane(), "selected");
         select("stelnet");
         shot(w.frame.getRootPane(), "would_fail");
@@ -63,9 +63,9 @@ public final class GuiShots {
         await(mon, "enable the monitor");
         shot(w.frame.getRootPane(), "monitor_enabled");
 
-        select("second_in_command");
+        select("privateering");
         clickChange(0);
-        select("second_in_command");
+        select("privateering");
         shot(w.frame.getRootPane(), "change_off");
         slider(15);
         shot(w.frame.getRootPane(), "strength");

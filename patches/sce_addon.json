@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "mod_id": "sce_addon",
+  "mod_name": "Strike Craft Expansion Addon",
+  "tested_versions": [
+    "1.1.0"
+  ],
+  "changes": [
+    {
+      "id": "scs-systems-not-known-at-start",
+      "title": "Strike craft systems must be found",
+      "why": "All four were known from the start and cost a carrier no ordnance points. They now drop from salvage and from beaten ships that carry one.",
+      "before": "known at game start, never dropped",
+      "after": "learned from a hullmod spec",
+      "ops": [
+        {
+          "op": "csv_cell",
+          "file": "data/hullmods/hull_mods.csv",
+          "key": {
+            "id": "sce_scs_AegisSystem"
+          },
+          "column": "unlocked",
+          "expect_sha256": "dfe88090c5ed7ac2f32571f0fc822fda4d8cd281fc7138c7cd6db656f6e2d081",
+          "set": "FALSE"
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/hullmods/hull_mods.csv",
+          "key": {
+            "id": "sce_scs_AegisSystem"
+          },
+          "column": "tags",
+          "expect_sha256": "f8d964fbde6fbf28b79e4248b1a4129777cde1168cab150f222ca79ae40ad0df",
+          "set": "special, no_build_in, no_dealer"
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/hullmods/hull_mods.csv",
+          "key": {
+            "id": "sce_scs_PredatorSystem"
+          },
+          "column": "unlocked",
+          "expect_sha256": "dfe88090c5ed7ac2f32571f0fc822fda4d8cd281fc7138c7cd6db656f6e2d081",
+          "set": "FALSE"
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/hullmods/hull_mods.csv",
+          "key": {
+            "id": "sce_scs_PredatorSystem"
+          },
+          "column": "tags",
+          "expect_sha256": "f8d964fbde6fbf28b79e4248b1a4129777cde1168cab150f222ca79ae40ad0df",
+          "set": "special, no_build_in, no_dealer"
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/hullmods/hull_mods.csv",
+          "key": {
+            "id": "sce_scs_HammerSystem"
+          },
+          "column": "unlocked",
+          "expect_sha256": "dfe88090c5ed7ac2f32571f0fc822fda4d8cd281fc7138c7cd6db656f6e2d081",
+          "set": "FALSE"
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/hullmods/hull_mods.csv",
+          "key": {
+            "id": "sce_scs_HammerSystem"
+          },
+          "column": "tags",
+          "expect_sha256": "f8d964fbde6fbf28b79e4248b1a4129777cde1168cab150f222ca79ae40ad0df",
+          "set": "special, no_build_in, no_dealer"
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/hullmods/hull_mods.csv",
+          "key": {
+            "id": "sce_scs_RejuvenationSystem"
+          },
+          "column": "unlocked",
+          "expect_sha256": "dfe88090c5ed7ac2f32571f0fc822fda4d8cd281fc7138c7cd6db656f6e2d081",
+          "set": "FALSE"
+        },
+        {
+          "op": "csv_cell",
+          "file": "data/hullmods/hull_mods.csv",
+          "key": {
+            "id": "sce_scs_RejuvenationSystem"
+          },
+          "column": "tags",
+          "expect_sha256": "f8d964fbde6fbf28b79e4248b1a4129777cde1168cab150f222ca79ae40ad0df",
+          "set": "special, no_build_in, no_dealer"
+        }
+      ]
+    }
+  ]
+}
